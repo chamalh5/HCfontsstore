@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Font Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #065f46;
+      --primary-dark: #064e3b;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --bg: #f0fdf4;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: rgba(6, 95, 70, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid #dcfce7;
+      padding: 14px 5%;
+      box-shadow: 0 1px 3px rgba(6, 78, 59, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-wrap {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .logo-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.04em;
+      box-shadow: 0 6px 14px -3px rgba(16, 185, 129, 0.35);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .brand-wrap:hover .logo-emblem {
+      transform: scale(1.05);
+    }
+
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #065f46;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: #10b981;
+    }
+
+    .nav-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btns button {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #d1fae5;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .nav-btns button:hover {
+      background: #10b981;
+      color: #ffffff;
+      border-color: #10b981;
+      box-shadow: 0 6px 14px -3px rgba(16, 185, 129, 0.3);
+    }
+
+    /* ================= CONTROLS (SEARCH & CATEGORIES) ================= */
+    .controls {
+      max-width: 1152px;
+      width: 100%;
+      margin: 28px auto 22px;
+      padding: 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 480px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.05rem;
+      pointer-events: none;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 13px 18px 13px 44px;
+      background: #ffffff;
+      border: 2px solid #dcfce7;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(6, 78, 59, 0.03);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-box::placeholder {
+      color: #94a3b8;
+    }
+
+    .search-box:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      padding: 9px 18px;
+      border: 1px solid #d1fae5;
+      background: #ffffff;
+      color: #065f46;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .cat-btn:hover {
+      background: #ecfdf5;
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 15px -3px rgba(16, 185, 129, 0.35);
+    }
+
+    /* ================= GALLERY & CARDS ================= */
+    .gallery {
+      max-width: 1152px;
+      width: 100%;
+      margin: 0 auto 56px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      align-items: start;
+      gap: 24px;
+      flex: 1;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--card);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      box-shadow: 0 4px 12px rgba(6, 78, 59, 0.04);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #10b981;
+      box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.12);
+    }
+
+    .card-img-wrap {
+      height: 195px;
+      background: #ecfdf5;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+
+    .card:hover .card-img {
+      transform: scale(1.07);
+    }
+
+    .card-cat-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      max-width: calc(100% - 20px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      color: #065f46;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      text-align: center;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #064e3b;
+      margin-bottom: 3px;
+      word-break: break-word;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .card-cat {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: rgba(6, 95, 70, 0.6);
+      margin-bottom: 12px;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid #f0fdf4;
+      padding-top: 10px;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn-sample {
+      flex: 1;
+      padding: 10px 10px;
+      border: 2px solid #d1fae5;
+      background: #ecfdf5;
+      color: #065f46;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-sample:hover {
+      background: #d1fae5;
+    }
+
+    .btn-buy {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      background: #065f46;
+      color: #ffffff;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(6, 95, 70, 0.2);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-buy:hover {
+      background: #047857;
+    }
+
+    .btn-buy[disabled],
+    .btn-buy.is-disabled {
+      background: #e2e8f0;
+      color: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    button[disabled] {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--card);
+      border-radius: 28px;
+      border: 2px dashed #bbf7d0;
+    }
+
+    /* ================= MODALS ================= */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 78, 59, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      max-width: 660px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 32px;
+      padding: 32px;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(6, 78, 59, 0.45);
+      border-bottom: 8px solid #065f46;
+    }
+
+    .modal-content h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #064e3b;
+      letter-spacing: -0.03em;
+      padding-right: 28px;
+    }
+
+    .modal-content h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #065f46;
+      margin-bottom: 14px;
+    }
+
+    .modal-content hr {
+      border: none;
+      border-top: 1px solid #dcfce7;
+      margin: 22px 0;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      font-size: 2rem;
+      cursor: pointer;
+      font-weight: 400;
+      line-height: 1;
+      color: #34d399;
+      transition: color 0.2s;
+    }
+
+    .close-btn:hover {
+      color: #064e3b;
+    }
+
+    .sample-img-large {
+      width: 100%;
+      border-radius: 20px;
+      margin: 16px 0;
+      background: #ecfdf5;
+      border: 3px solid #ecfdf5;
+      box-shadow: 0 10px 20px -5px rgba(6, 78, 59, 0.12);
+    }
+
+    /* ================= FORMS (ADMIN PANEL) ================= */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #065f46;
+      margin-bottom: 6px;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="password"],
+    .form-group input[type="url"],
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 15px;
+      background: #f0fdf4;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      color: var(--text);
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      background: #ffffff;
+      border-color: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    }
+
+    .form-group input[type="file"] {
+      width: 100%;
+      padding: 12px;
+      background: #f0fdf4;
+      border: 2px dashed #a7f3d0;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      color: #065f46;
+      cursor: pointer;
+    }
+
+    .form-group small {
+      display: block;
+      margin-top: 5px;
+      color: rgba(6, 95, 70, 0.65);
+      font-size: 0.78rem;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border: none;
+      padding: 15px 22px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.95rem;
+      width: 100%;
+      box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);
+      transition: filter 0.2s;
+    }
+
+    .submit-btn:hover {
+      filter: brightness(1.07);
+    }
+
+    /* ================= LOADER & FOOTER ================= */
+    #loader {
+      text-align: center;
+      padding: 60px 20px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #065f46;
+      flex: 1;
+    }
+
+    footer {
+      margin-top: auto;
+      border-top: 1px solid #dcfce7;
+      background: #ffffff;
+      text-align: center;
+      padding: 28px 16px;
+      color: rgba(6, 95, 70, 0.65);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .admin-trigger {
+      display: inline-block;
+      margin-left: 8px;
+      background: #ecfdf5;
+      color: #047857;
+      padding: 5px 13px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .admin-trigger:hover {
+      background: #d1fae5;
+    }
+
+    /* ================= MOBILE OPTIMIZATION ================= */
+    @media (max-width: 640px) {
+      header {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+
+      .logo-emblem {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-size: 0.88rem;
+      }
+
+      .logo {
+        font-size: 1.15rem;
+      }
+
+      .nav-btns {
+        gap: 6px;
+      }
+
+      .nav-btns button {
+        padding: 6px 11px;
+        font-size: 0.74rem;
+      }
+
+      .controls {
+        margin: 16px auto 14px;
+        padding: 0 12px;
+        gap: 10px;
+      }
+
+      .search-wrap {
+        min-width: 100%;
+      }
+
+      .search-box {
+        padding: 11px 14px 11px 38px;
+        font-size: 0.88rem;
+        border-radius: 12px;
+      }
+
+      .search-icon {
+        left: 13px;
+        font-size: 0.95rem;
+      }
+
+      .categories {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .categories::-webkit-scrollbar {
+        display: none;
+      }
+
+      .cat-btn {
+        padding: 7px 14px;
+        font-size: 0.76rem;
+        flex-shrink: 0;
+      }
+
+      /* 2-Column Compact Grid on Mobile */
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 10px;
+        padding: 0 12px;
+        margin-bottom: 36px;
+      }
+
+      .card {
+        max-width: 210px;
+        width: 100%;
+        border-radius: 18px;
+        border-width: 1.5px;
+      }
+
+      .card-img-wrap {
+        height: 115px;
+      }
+
+      .card-cat-badge {
+        top: 8px;
+        right: 8px;
+        max-width: calc(100% - 16px);
+        font-size: 0.56rem;
+        padding: 3px 7px;
+      }
+
+      .card-body {
+        padding: 11px 10px 12px;
+      }
+
+      .card-title {
+        font-size: 0.88rem;
+        margin-bottom: 2px;
+      }
+
+      .card-cat {
+        font-size: 0.7rem;
+        margin-bottom: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card-footer {
+        gap: 7px;
+        padding-top: 8px;
+      }
+
+      .price {
+        font-size: 0.95rem;
+      }
+
+      .btn-group {
+        gap: 5px;
+      }
+
+      .btn-sample,
+      .btn-buy {
+        padding: 7px 5px;
+        font-size: 0.72rem;
+        border-radius: 10px;
+      }
+
+      .modal {
+        padding: 12px;
+      }
+
+      .modal-content {
+        padding: 20px 18px;
+        border-radius: 24px;
+        border-bottom-width: 6px;
+      }
+
+      .modal-content h2 {
+        font-size: 1.35rem;
+      }
+
+      .close-btn {
+        top: 14px;
+        right: 16px;
+        font-size: 1.75rem;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-wrap" onclick="resetFilters()">
+      <div class="logo-emblem">FS</div>
+      <div class="logo">FONT <span>STUDIO</span></div>
+    </div>
+    <div class="nav-btns">
+      <button type="button" onclick="loadData()">Refresh</button>
+      <button type="button" onclick="openModal('designerModal')">Designer &amp; Orders</button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">&#128269;</span>
+      <input type="text" id="searchInput" class="search-box" placeholder="Search fonts..." oninput="filterFonts()">
+    </div>
+    <div class="categories" id="categoryContainer">
+      <button type="button" class="cat-btn active" data-cat="All">All</button>
+    </div>
+  </div>
+
+  <div id="loader">Loading...</div>
+  <div class="gallery" id="fontGallery"></div>
+
+  <footer>
+    &copy; 2026 Font Studio. All Rights Reserved. | <span class="admin-trigger" onclick="openModal('adminModal')">Admin Panel</span>
+  </footer>
+
+  <!-- ================= SAMPLE MODAL ================= -->
+  <div id="sampleModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('sampleModal')">&times;</span>
+      <h2 id="mTitle" style="text-transform: uppercase;"></h2>
+      <p id="mCat" style="color: #059669; font-weight: 700; font-size: 0.85rem; margin-top: 4px; margin-bottom: 10px;"></p>
+      <img id="mSampleImg" class="sample-img-large" src="" alt="Sample">
+      <p id="mDesc" style="color: rgba(6, 78, 59, 0.75); line-height: 1.65; margin-bottom: 20px; white-space: pre-line; font-size: 0.92rem;"></p>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 14px; border-top: 1px solid #dcfce7; padding-top: 16px;">
+        <span id="mPrice" style="font-size: 1.35rem; font-weight: 800; color: #064e3b;"></span>
+        <a id="mBuyBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-buy" style="flex: 0 1 auto; padding: 12px 24px; font-size: 0.95rem; background: #f97316;">Buy Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DESIGNER MODAL ================= -->
+  <div id="designerModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('designerModal')">&times;</span>
+      <h2>Designer Bio</h2>
+      <p id="dBio" style="margin: 10px 0 18px; color: rgba(6, 78, 59, 0.8); line-height: 1.65; white-space: pre-line; font-size: 0.92rem;"></p>
+      <hr>
+      <h2>Custom Orders &amp; Pricing</h2>
+      <p id="dPricing" style="margin: 10px 0 18px; color: rgba(6, 78, 59, 0.8); line-height: 1.65; white-space: pre-line; font-size: 0.92rem;"></p>
+      <hr>
+      <h2>Contact Info</h2>
+      <p id="dContact" style="margin: 10px 0; color: rgba(6, 78, 59, 0.8); line-height: 1.65; white-space: pre-line; font-size: 0.92rem;"></p>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN MODAL ================= -->
+  <div id="adminModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
+      <h2>Admin Panel</h2>
+      <div class="form-group" style="margin-top: 14px;">
+        <label>Password:</label>
+        <input type="password" id="adminPass" placeholder="Enter Password" autocomplete="off">
+        <small>Password is verified on the server (Script Properties → ADMIN_PASS).</small>
+      </div>
+
+      <hr>
+      <h3>Add New Font</h3>
+      <div class="form-group"><label>Font Name:</label><input type="text" id="fName" maxlength="80"></div>
+      <div class="form-group"><label>Category:</label><input type="text" id="fCat" maxlength="40" placeholder="e.g. Sinhala, Latin, Display"></div>
+      <div class="form-group"><label>Price ($):</label><input type="text" id="fPrice" maxlength="30" placeholder="e.g. $15 or 15"></div>
+      <div class="form-group">
+        <label>Preview Image:</label><input type="file" id="fPrevImg" accept="image/*">
+        <small>Image only, max 2 MB (auto-compressed before upload).</small>
+      </div>
+      <div class="form-group">
+        <label>Sample Image:</label><input type="file" id="fSampImg" accept="image/*">
+        <small>Image only, max 2 MB (auto-compressed before upload).</small>
+      </div>
+      <div class="form-group"><label>Description:</label><textarea id="fDesc" rows="3" maxlength="2000"></textarea></div>
+      <div class="form-group"><label>Buy Link:</label><input type="url" id="fLink" placeholder="https://..."></div>
+      <button type="button" class="submit-btn" id="uploadBtn" onclick="submitFont()">Upload Font</button>
+
+      <hr>
+      <h3>Update Settings</h3>
+      <div class="form-group"><label>Designer Bio:</label><textarea id="editBio" rows="2"></textarea></div>
+      <div class="form-group"><label>Pricing Info:</label><textarea id="editPricing" rows="2"></textarea></div>
+      <div class="form-group"><label>Contact Info:</label><textarea id="editContact" rows="2"></textarea></div>
+      <button type="button" class="submit-btn" id="saveSettingsBtn" onclick="saveSettings()">Save Settings</button>
+
+      <hr>
+      <h3>Manage Fonts</h3>
+      <div id="adminFontList" style="margin-top: 10px;"></div>
+    </div>
+  </div>
+
+  <script>
+  /* =========================================================
+     API ENDPOINT (Google Apps Script Web App)
+     ========================================================= */
+  var API_URL = 'https://script.google.com/macros/s/AKfycbzVu1vEBk6pFc1N_pWtssti9YQvUSQ0dkHTLxlnRYa3C-nGKluGPAdYOuvN6rLsFtl3bA/exec';
+
+  /* =========================================================
+     GLOBAL STATE
+     ========================================================= */
+  var allFonts = [];
+  var settingsData = { bio: '', pricing: '', contact: '' };
+  var currentCategory = 'All';
+  var isBusy = false;
+
+  var MAX_FILE_BYTES = 2 * 1024 * 1024;   // 2 MB per image
+  var MAX_DIMENSION  = 1400;              // px (longest side)
+  var JPEG_QUALITY   = 0.82;
+
+  var PLACEHOLDER_IMG = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400">' +
+    '<rect width="100%" height="100%" fill="#ecfdf5"/>' +
+    '<text x="50%" y="50%" font-family="sans-serif" font-size="20" fill="#10b981" ' +
+    'text-anchor="middle" dominant-baseline="middle">No image</text></svg>'
+  );
+
+  /* =========================================================
+     HELPERS
+     ========================================================= */
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // Ensures $ symbol is always shown for numeric/plain prices
+  function formatPrice(val) {
+    var s = String(val == null ? '' : val).trim();
+    if (!s) return '';
+    if (/free/i.test(s)) return s;
+    if (s.indexOf('$') !== -1) return s;
+    if (/^[\d.,]+$/.test(s)) return '$' + s;
+    if (/^(usd|lkr|rs\.?|€|£|¥)/i.test(s)) return s;
+    return '$' + s;
+  }
+
+  // Returns a safe http(s) URL or '' — prevents javascript: / empty links
+  function safeUrl(url) {
+    var s = String(url == null ? '' : url).trim();
+    if (!s) return '';
+    if (/^https?:\/\//i.test(s)) return s;
+    if (/^[\w.-]+\.[a-z]{2,}([\/?#]|$)/i.test(s)) return 'https://' + s;
+    return '';
+  }
+
+  function imgFallback(img) {
+    if (!img || img.dataset.fallback) return;
+    img.dataset.fallback = '1';
+    img.src = PLACEHOLDER_IMG;
+  }
+
+  // Backend bridge using fetch() for external hosting (GitHub Pages / Netlify)
+  function callServer(fnName, args) {
+    args = args || [];
+
+    if (fnName === 'getStoreData') {
+      return fetch(API_URL + '?action=getStoreData', {
+        method: 'GET',
+        redirect: 'follow'
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Network response failed (' + res.status + ').');
+          return res.json();
+        })
+        .then(function (json) {
+          if (!json || !json.ok) {
+            throw new Error((json && json.error) ? json.error : 'Could not load store data.');
+          }
+          return json.data;
+        });
+    }
+
+    var bodyObj = { action: fnName };
+    if (fnName === 'addNewFont') {
+      bodyObj.pass = args[0];
+      bodyObj.payload = args[1];
+    } else if (fnName === 'updateSettings') {
+      bodyObj.pass = args[0];
+      bodyObj.settings = args[1];
+    } else if (fnName === 'deleteFont') {
+      bodyObj.pass = args[0];
+      bodyObj.id = args[1];
+    }
+
+    return fetch(API_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(bodyObj)
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('Network response failed (' + res.status + ').');
+        return res.json();
+      })
+      .then(function (json) {
+        if (!json || !json.ok) {
+          throw new Error((json && json.error) ? json.error : 'Server request failed.');
+        }
+        return json.message;
+      });
+  }
+
+  function setBusy(el, busy, text) {
+    isBusy = busy;
+    if (!el) return;
+    el.disabled = busy;
+    if (text) el.textContent = text;
+  }
+
+  /* =========================================================
+     DATA LOADING
+     ========================================================= */
+  function loadData() {
+    var loader = document.getElementById('loader');
+    var gallery = document.getElementById('fontGallery');
+
+    loader.style.display = 'block';
+    loader.innerHTML = 'Loading...';
+    gallery.innerHTML = '';
+
+    callServer('getStoreData').then(function (data) {
+      renderStore(data);
+    }).catch(function (err) {
+      loader.innerHTML =
+        '<span style="color:#dc2626">Could not load store data.</span><br>' +
+        '<span style="font-weight:500;font-size:.9rem;color:#64748b">' + esc(err.message) + '</span><br><br>' +
+        '<button type="button" class="btn-sample" onclick="loadData()">Retry</button>';
+    });
+  }
+
+  function reloadStore() {
+    return callServer('getStoreData').then(renderStore);
+  }
+
+  function renderStore(data) {
+    document.getElementById('loader').style.display = 'none';
+
+    allFonts = (data && Array.isArray(data.fonts)) ? data.fonts : [];
+    settingsData = (data && data.settings) || { bio: '', pricing: '', contact: '' };
+
+    document.getElementById('dBio').textContent = settingsData.bio || '';
+    document.getElementById('dPricing').textContent = settingsData.pricing || '';
+    document.getElementById('dContact').textContent = settingsData.contact || '';
+
+    // Do not overwrite textareas the admin is currently editing
+    setIfIdle('editBio', settingsData.bio || '');
+    setIfIdle('editPricing', settingsData.pricing || '');
+    setIfIdle('editContact', settingsData.contact || '');
+
+    renderCategories();
+    filterFonts();
+    renderAdminList();
+  }
+
+  function setIfIdle(id, value) {
+    var el = document.getElementById(id);
+    if (!el || document.activeElement === el) return;
+    el.value = value;
+  }
+
+  /* =========================================================
+     CATEGORIES + FILTERING (state driven, no server calls)
+     ========================================================= */
+  function renderCategories() {
+    var cats = ['All'];
+    allFonts.forEach(function (f) {
+      var c = String(f.category || '').trim();
+      if (c && cats.indexOf(c) === -1) cats.push(c);
+    });
+
+    if (cats.indexOf(currentCategory) === -1) currentCategory = 'All';
+
+    document.getElementById('categoryContainer').innerHTML = cats.map(function (c) {
+      return '<button type="button" class="cat-btn' + (c === currentCategory ? ' active' : '') +
+             '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+  }
+
+  function selectCategory(cat) {
+    currentCategory = cat || 'All';
+    document.querySelectorAll('.cat-btn').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.cat === currentCategory);
+    });
+    filterFonts();
+  }
+
+  function filterFonts() {
+    var term = document.getElementById('searchInput').value.trim().toLowerCase();
+
+    var filtered = allFonts.filter(function (f) {
+      var matchCat = (currentCategory === 'All') || (String(f.category || '') === currentCategory);
+      var matchSearch = !term || String(f.name || '').toLowerCase().indexOf(term) !== -1;
+      return matchCat && matchSearch;
+    });
+
+    var gallery = document.getElementById('fontGallery');
+
+    if (!filtered.length) {
+      gallery.innerHTML =
+        '<div class="empty-state">' +
+          '<div style="font-size:2.2rem;margin-bottom:10px;">&#128269;</div>' +
+          '<div style="font-weight:800;font-size:1.15rem;color:#064e3b;margin-bottom:4px;">No matching fonts found</div>' +
+          '<div style="color:rgba(6,95,70,0.65);font-size:.95rem;">Try a different keyword or category.</div>' +
+        '</div>';
+      return;
+    }
+
+    gallery.innerHTML = filtered.map(cardHtml).join('');
+  }
+
+  function cardHtml(f) {
+    var buyUrl = safeUrl(f.buyLink);
+    var buyBtn = buyUrl
+      ? '<a class="btn-buy" href="' + esc(buyUrl) + '" target="_blank" rel="noopener noreferrer">Buy</a>'
+      : '<button type="button" class="btn-buy" disabled title="Buy link not available">Buy</button>';
+
+    return '<div class="card">' +
+      '<div class="card-img-wrap">' +
+        '<img class="card-img" src="' + esc(f.previewImage || PLACEHOLDER_IMG) + '" alt="' + esc(f.name) +
+          '" loading="lazy" data-id="' + esc(f.id) + '" onerror="imgFallback(this)">' +
+        '<span class="card-cat-badge">' + esc(f.category || 'Uncategorized') + '</span>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<div>' +
+          '<div class="card-title">' + esc(f.name) + '</div>' +
+          '<div class="card-cat">' + esc(f.category || 'Uncategorized') + '</div>' +
+        '</div>' +
+        '<div class="card-footer">' +
+          '<span class="price">' + esc(formatPrice(f.price)) + '</span>' +
+          '<div class="btn-group">' +
+            '<button type="button" class="btn-sample" data-action="sample" data-id="' + esc(f.id) + '">Sample</button>' +
+            buyBtn +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  // Logo click — pure client-side reset, no server round trip
+  function resetFilters() {
+    document.getElementById('searchInput').value = '';
+    currentCategory = 'All';
+    renderCategories();
+    filterFonts();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* =========================================================
+     SAMPLE MODAL (id-based lookup — quote safe)
+     ========================================================= */
+  function openSampleById(id) {
+    var font = allFonts.filter(function (f) { return String(f.id) === String(id); })[0];
+    if (!font) return;
+
+    document.getElementById('mTitle').textContent = font.name || '';
+    document.getElementById('mCat').textContent = font.category || 'Uncategorized';
+    document.getElementById('mDesc').textContent = font.description || '';
+    document.getElementById('mPrice').textContent = formatPrice(font.price);
+
+    var img = document.getElementById('mSampleImg');
+    delete img.dataset.fallback;              // allow fallback again
+    img.onerror = function () { imgFallback(img); };
+    img.alt = font.name || 'Sample';
+    img.src = font.sampleImage || PLACEHOLDER_IMG;
+
+    var buy = document.getElementById('mBuyBtn');
+    var url = safeUrl(font.buyLink);
+    if (url) {
+      buy.href = url;
+      buy.classList.remove('is-disabled');
+      buy.removeAttribute('aria-disabled');
+      buy.textContent = 'Buy Now';
+    } else {
+      buy.removeAttribute('href');
+      buy.classList.add('is-disabled');
+      buy.setAttribute('aria-disabled', 'true');
+      buy.textContent = 'Not Available';
+    }
+
+    openModal('sampleModal');
+  }
+
+  /* =========================================================
+     MODAL OPEN / CLOSE (backdrop + Escape)
+     ========================================================= */
+  function openModal(id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.style.display = 'flex';
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.style.display = 'none';
+    m.classList.remove('open');
+    if (!document.querySelector('.modal.open')) document.body.style.overflow = '';
+  }
+
+  /* =========================================================
+     IMAGE HANDLING (validate -> read -> compress)
+     ========================================================= */
+  function validateImageFile(file, label) {
+    if (!file) throw new Error(label + ' is required.');
+    if (!/^image\//i.test(file.type)) throw new Error(label + ' must be an image file.');
+    if (file.size > MAX_FILE_BYTES) {
+      throw new Error(label + ' is too large (' + (file.size / 1024 / 1024).toFixed(1) + ' MB). Max 2 MB.');
+    }
+  }
+
+  function readFileAsDataURL(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(reader.result); };
+      reader.onerror = function () { reject(new Error('Could not read the selected file.')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function loadImageEl(src) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error('Could not decode the image.')); };
+      img.src = src;
+    });
+  }
+
+  // Compress to JPEG + max dimension to keep payload small
+  function compressImage(file) {
+    return readFileAsDataURL(file).then(function (original) {
+      if (/^image\/gif$/i.test(file.type)) return original;  // keep animations as-is
+
+      return loadImageEl(original).then(function (img) {
+        var w = img.naturalWidth || img.width;
+        var h = img.naturalHeight || img.height;
+        if (!w || !h) return original;
+
+        var scale = Math.min(1, MAX_DIMENSION / Math.max(w, h));
+        var tw = Math.max(1, Math.round(w * scale));
+        var th = Math.max(1, Math.round(h * scale));
+
+        var canvas = document.createElement('canvas');
+        canvas.width = tw;
+        canvas.height = th;
+
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';       // JPEG has no alpha — flatten on white
+        ctx.fillRect(0, 0, tw, th);
+        ctx.drawImage(img, 0, 0, tw, th);
+
+        var out = canvas.toDataURL('image/jpeg', JPEG_QUALITY);
+        return (out && out.length < original.length) ? out : original;
+      });
+    }).catch(function () {
+      // Compression failed — fall back to the validated original
+      return readFileAsDataURL(file);
+    });
+  }
+
+  /* =========================================================
+     ADMIN — ADD FONT
+     ========================================================= */
+  function submitFont() {
+    if (isBusy) return;
+
+    var btn = document.getElementById('uploadBtn');
+    var pass = document.getElementById('adminPass').value;
+    var name = document.getElementById('fName').value.trim();
+    var rawPrice = document.getElementById('fPrice').value.trim();
+    var prevFile = document.getElementById('fPrevImg').files[0];
+    var sampFile = document.getElementById('fSampImg').files[0];
+
+    if (!pass) return alert('Please enter the admin password.');
+    if (!name) return alert('Font name is required.');
+    if (!rawPrice) return alert('Price is required.');
+
+    var price = formatPrice(rawPrice);
+
+    try {
+      validateImageFile(prevFile, 'Preview image');
+      validateImageFile(sampFile, 'Sample image');
+    } catch (e) {
+      return alert(e.message);
+    }
+
+    setBusy(btn, true, 'Uploading...');
+
+    Promise.all([compressImage(prevFile), compressImage(sampFile)])
+      .then(function (results) {
+        var payload = {
+          name: name,
+          category: document.getElementById('fCat').value.trim() || 'Uncategorized',
+          price: price,
+          description: document.getElementById('fDesc').value.trim(),
+          buyLink: document.getElementById('fLink').value.trim(),
+          previewBase64: results[0],
+          sampleBase64: results[1]
+        };
+        return callServer('addNewFont', [pass, payload]);
+      })
+      .then(function (res) {
+        alert(res);
+        clearFontForm();
+        return reloadStore();
+      })
+      .catch(function (err) {
+        alert(err.message || 'Upload failed.');
+      })
+      .then(function () {
+        setBusy(btn, false, 'Upload Font');
+      });
+  }
+
+  function clearFontForm() {
+    ['fName', 'fCat', 'fPrice', 'fDesc', 'fLink'].forEach(function (id) {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('fPrevImg').value = '';
+    document.getElementById('fSampImg').value = '';
+  }
+
+  /* =========================================================
+     ADMIN — SETTINGS
+     ========================================================= */
+  function saveSettings() {
+    if (isBusy) return;
+
+    var btn = document.getElementById('saveSettingsBtn');
+    var pass = document.getElementById('adminPass').value;
+    if (!pass) return alert('Please enter the admin password.');
+
+    var settings = {
+      bio: document.getElementById('editBio').value,
+      pricing: document.getElementById('editPricing').value,
+      contact: document.getElementById('editContact').value
+    };
+
+    setBusy(btn, true, 'Saving...');
+
+    callServer('updateSettings', [pass, settings])
+      .then(function (res) {
+        alert(res);
+        return reloadStore();
+      })
+      .catch(function (err) { alert(err.message); })
+      .then(function () { setBusy(btn, false, 'Save Settings'); });
+  }
+
+  /* =========================================================
+     ADMIN — FONT LIST / DELETE
+     ========================================================= */
+  function renderAdminList() {
+    var list = document.getElementById('adminFontList');
+
+    if (!allFonts.length) {
+      list.innerHTML = '<div style="color:rgba(6,95,70,0.65);font-size:.9rem;">No fonts uploaded yet.</div>';
+      return;
+    }
+
+    list.innerHTML = allFonts.map(function (f) {
+      return '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; ' +
+             'padding:12px 14px; background:#f0fdf4; border-radius:14px; margin-bottom:8px;">' +
+        '<span style="word-break:break-word; font-weight:700; color:#064e3b;">' + esc(f.name) + ' (' + esc(formatPrice(f.price)) + ')</span>' +
+        '<button type="button" data-delete="' + esc(f.id) + '" ' +
+          'style="background:#ef4444; color:white; border:none; padding:8px 14px; border-radius:10px; ' +
+          'font-weight:700; cursor:pointer; flex-shrink:0;">Delete</button>' +
+      '</div>';
+    }).join('');
+  }
+
+  function removeFont(id, btn) {
+    if (isBusy) return;
+
+    var pass = document.getElementById('adminPass').value;
+    if (!pass) return alert('Enter the admin password first.');
+
+    var font = allFonts.filter(function (f) { return String(f.id) === String(id); })[0];
+    var label = font ? font.name : id;
+
+    if (!confirm('Delete "' + label + '"? This cannot be undone.')) return;
+
+    setBusy(btn, true, 'Deleting...');
+
+    callServer('deleteFont', [pass, id])
+      .then(function (res) {
+        alert(res);
+        return reloadStore();
+      })
+      .catch(function (err) { alert(err.message); })
+      .then(function () { setBusy(btn, false, 'Delete'); });
+  }
+
+  /* =========================================================
+     EVENT DELEGATION (no inline JSON in onclick)
+     ========================================================= */
+  document.getElementById('categoryContainer').addEventListener('click', function (e) {
+    var btn = e.target.closest('.cat-btn');
+    if (btn) selectCategory(btn.dataset.cat);
+  });
+
+  document.getElementById('fontGallery').addEventListener('click', function (e) {
+    var trigger = e.target.closest('[data-action="sample"]') || e.target.closest('img.card-img');
+    if (trigger && trigger.dataset.id) openSampleById(trigger.dataset.id);
+  });
+
+  document.getElementById('adminFontList').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-delete]');
+    if (btn) removeFont(btn.dataset.delete, btn);
+  });
+
+  document.querySelectorAll('.modal').forEach(function (m) {
+    m.addEventListener('click', function (e) {
+      if (e.target === m) closeModal(m.id);
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.keyCode === 27) {
+      document.querySelectorAll('.modal.open').forEach(function (m) { closeModal(m.id); });
+    }
+  });
+
+  /* =========================================================
+     BOOT
+     ========================================================= */
+  window.onload = loadData;
+  </script>
+</body>
+</html>
